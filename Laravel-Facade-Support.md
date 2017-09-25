@@ -53,3 +53,13 @@ let g:phpcd_autoload_path = '.autoload.php'
 ```
 
 ---
+If you do all thing above, you will find some facade like `View` still has nothing to complete. But why?
+
+As we type `View::`, phpcd.vim will fetch all static methods and properties and push into complete menu. 
+However, the original class of `View` is `\Illuminate\View\View::class`, which does no have any static
+method and property. So you get nothing.
+
+But why it works in Laravel? It is because laravel's facade will automatically create a instance for `View`.
+However, this is impossible for phpcd.vim.
+
+All in all, by this approach, we can only support Facades' real static method.
