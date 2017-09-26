@@ -1,1 +1,1 @@
-Welcome to the phpcomplete.vim wiki!
+Welcome to the phpcd.vim wiki!
